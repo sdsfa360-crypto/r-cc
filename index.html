@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة القوانين - [كراون ستي]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* التنسيقات الأساسية للجسم */
+        body {
+            background-color: #0d0d0d;
+            color: #fff;
+            font-family: Tahoma, sans-serif;
+            margin: 0;
+            padding-top: 20px; /* مسافة بسيطة من الأعلى */
+        }
+
+        /* --- تنسيقات أزرار الأيقونات الجديدة (أعلى يسار) --- */
+        .fixed-action-menu {
+            position: fixed; /* تثبيت القائمة */
+            top: 20px;       /* المسافة من الأعلى */
+            left: 20px;      /* المسافة من اليسار */
+            display: flex;
+            gap: 15px;       /* المسافة بين الأيقونات */
+            z-index: 9999;    /* التأكد من ظهورها فوق كل شيء */
+        }
+
+        .icon-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;  /* حجم الأيقونة الدائرية (تكبير) */
+            height: 60px; /* حجم الأيقونة الدائرية (تكبير) */
+            background: rgba(255, 255, 255, 0.05); /* تأثير زجاجي خلفي خفيف */
+            backdrop-filter: blur(10px); /* ضبابية خلفية */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%; /* دائرية تماماً */
+            color: #fff;
+            text-decoration: none;
+            font-size: 26px; /* حجم الأيقونة الداخلية (تكبير) */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* ظل ناعم */
+            transition: all 0.3s ease; /* تأثير حركي ناعم */
+        }
+
+        /* تنسيق خاص لزر الديسكورد عند التمرير */
+        .icon-btn.discord-btn:hover {
+            background-color: #5865F2; /* لون الديسكورد الرسمي */
+            color: #fff;
+            transform: translateY(-5px) scale(1.05); /* تحريك للأعلى وتكبير بسيط */
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.5); /* ظل مضيء */
+            border-color: #5865F2;
+        }
+
+        /* تنسيق خاص لزر المتجر عند التمرير */
+        .icon-btn.store-btn:hover {
+            background-color: #f97316; /* لون برتقالي جذاب للمتجر */
+            color: #fff;
+            transform: translateY(-5px) scale(1.05); /* تحريك للأعلى وتكبير بسيط */
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.5); /* ظل مضيء */
+            border-color: #f97316;
+        }
+
+        /* تلميح النص عند تمرير الماوس (اختياري) */
+        .icon-btn[data-tooltip]:after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -35px; /* يظهر أسفل الأيقونة */
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s;
+        }
+
+        .icon-btn[data-tooltip]:hover:after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        /* --- تنسيقات الأكورديون (تم إصلاحها وتجميلها) --- */
+        .accordion {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        .accordion-content {
+            display: none; /* إخفاء المحتوى الافتراضي */
+            padding: 20px;
+            background: #161616;
+            margin-top: -2px; /* دمج طفيف مع الهيدر */
+            border-radius: 0 0 8px 8px; /* حواف سفلية دائرية */
+            border: 1px solid #2a2a2a;
+            border-top: none;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .accordion-item.active .accordion-content {
+            display: block; /* إظهار المحتوى عند النقر */
+            animation: slideDown 0.3s ease-out; /* حركة فتح سلسة */
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accordion-content ol { padding-right: 25px; line-height: 1.9; color: #e0e0e0; margin: 0; }
+        .accordion-content li { margin-bottom: 12px; }
+        .accordion-content li:last-child { margin-bottom: 0; }
+        
+        .warning-text { color: #ff4b4b; font-weight: bold; }
+        
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* توزيع المحتوى */
+            gap: 15px;
+            cursor: pointer;
+            background: #1e1e1e;
+            padding: 18px 25px;
+            border: 1px solid #2a2a2a;
+            width: 100%;
+            color: white;
+            border-radius: 8px; /* حواف دائرية دائمية */
+            text-align: right;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .accordion-item.active .accordion-header {
+            background: #252525;
+            border-radius: 8px 8px 0 0; /* حواف علوية دائرية فقط عند الفتح */
+            border-color: #3a3a3a;
+        }
+
+        .accordion-header:hover {
+            background: #2a2a2a;
+            border-color: #444;
+            transform: translateX(-3px); /* حركة بسيطة لليمين عند التأشير */
+        }
+
+        .accordion-header-main {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .title { font-weight: bold; font-size: 1.15em; letter-spacing: 0.5px; }
+        .rules-category { color: #e0e0e0; line-height: 1.8; }
+        
+        /* أيقونة الزائد والناقص الجميلة */
+        .icon-plus {
+            font-size: 18px;
+            color: #555;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .accordion-item.active .icon-plus {
+            transform: rotate(135deg); /* تحويل الزائد لناقص */
+            color: #f97316; /* تغيير اللون عند الفتح */
+        }
+
+        /* تنسيقات الهيرو سيكشن */
+        .hero-section {
+            text-align: center;
+            padding: 80px 20px 40px; /* مسافة علوية إضافية للأيقونات الثابتة */
+            position: relative;
+        }
+        
+        .logo-box img {
+            max-width: 160px;
+            filter: drop-shadow(0 0 15px rgba(88, 101, 242, 0.3)); /* ظل مضيء خلف اللوغو */
+        }
+        
+        .hero-section h1 {
+            font-size: 2.5em;
+            margin-top: 20px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .breadcrumb { color: #aaa; font-size: 0.9em; margin-top: -10px; display: block; }
+        .breadcrumb .active { color: #5865F2; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <div class="fixed-action-menu">
+        <a href="https://discord.gg/r-cc" target="_blank" class="icon-btn discord-btn" data-tooltip="سيرفر الديسكورد">
+            <i class="fab fa-discord"></i> </a>
+        <a href="https://cc.thta.shop/products" target="_blank" class="icon-btn store-btn" data-tooltip="متجر السيرفر">
+            <i class="fas fa-shopping-cart"></i> </a>
+    </div>
+
+    <header class="hero-section">
+        <div class="overlay"></div>
+        <div class="content">
+            <div class="logo-box">
+                <img src="police_logo.png" alt="Logo"> 
+            </div>
+            <h1>قوانين كراون ستي</h1>
+            <nav class="breadcrumb">
+                <span>الرئيسية</span> &nbsp;&gt;&nbsp; <span class="active">القوانين</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="rules-container">
+        <div class="intro-text" style="text-align: center; margin-bottom: 40px; padding: 0 20px;">
+            <h2 style="font-size: 1.8em; color: #fff;">الميثاق العام للسيرفر</h2>
+            <p style="color: #aaa; max-width: 600px; margin: 10px auto; line-height: 1.6;">التزامك بهذه الضوابط يضمن لك وللآخرين تجربة تقمص أدوار (RP) واقعية وممتعة</p>
+        </div>
+
+        <div class="accordion">
+            
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fas fa-gavel" style="color: #555;"></i> <span class="title">القوانين العامة</span>
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i> </button>
+                <div class="accordion-content">
+                    <ol>
+                        <li>الاحترام المتبادل بين جميع اللاعبين داخل السيرفر.</li>
+                        <li>يمنع قتل الشخص الأعزل (بدون سلاح).</li>
+                        <li>يمنع حشر "الرسبون" (Spawn Kill).</li>
+                        <li>يمنع استخدام أي "قلتش"، ثغرة، أو هاك <span class="warning-text">(باند نهائي)</span>.</li>
+                        <li>تعدد الحسابات الشخصية ممنوع <span class="warning-text">(باند نهائي)</span>.</li>
+                        <li>تمنع الشخصنة والمضايقات بجميع أشكالها.</li>
+                        <li>يمنع ارتداء الخوذ بجميع أنواعها.</li>
+                        <li>يمنع انتحال الشخصية الإدارية بأي شكل.</li>
+                        <li>يمنع استخدام الأسماء المسيئة، المخفية، أو التوكسيك.</li>
+                        <li>يمنع برامج رفع "البنق" <span class="warning-text">(باند نهائي)</span>.</li>
+                        <li>يجب تشغيل برنامج التصوير أثناء اللعب.</li>
+                        <li>يمنع "الاسبيد بوست" في المابات غير المخصصة.</li>
+                        <li>ممنوع القتل في موقع "بوت الايفكت".</li>
+                        <li>يمنع السلوك "التوكسيك" أو الكلام المسيء.</li>
+                        <li>يمنع استخدام يد التحكم <span class="warning-text">(باند نهائي)</span>.</li>
+                        <li>يمنع افتعال أي مصدر إزعاج.</li>
+                        <li>يمنع "التخريم" (الرمي من خلف العوائق).</li>
+                        <li>يمنع القتل في منطقة "الايفكت تيست".</li>
+                        <li>يمنع وضع أسماء مسيئة أو طويلة جداً.</li>
+                        <li>يمنع ملفات تعطي أفضلية كالحاويات المخفية <span class="warning-text">(باند نهائي)</span>.</li>
+                        <li>يمنع اللعب بوضعية الوقوف بشكل متكرر.</li>
+                        <li>يمنع برامج أو ملفات تحسين الحركة (Movement).</li>
+                    </ol>
+                    <p style="color: #ffcc00; margin-top: 15px; padding-right: 10px; font-size: 0.9em;"><strong>* ملاحظة هامة: هذه القوانين قابلة للتعديل.</strong></p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fas fa-users" style="color: #555;"></i> <span class="title">قوانين العامة و (RP)</span>
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="rules-category">
+                        <ul style="list-style: none; padding-right: 0; margin: 0;">
+                            <li>❖ يجب تقمص الشخصية مع الكل؛ لا تساهل مع الأصدقاء إذا كنت عسكرياً وهو مجرم.</li>
+                            <li>❖ يمنع منعاً باتاً التحدث عن أمور خارج الرول بلاي (OOC) أو التلميح لها.</li>
+                            <li>❖ يمنع الكذب بالمصطلحات مثل {سحر، باخذ حبة، صداع} لتجنب المواقف.</li>
+                            <li>❖ يمنع الكلام المشفر بجميع أنواعه (أي كلام له أكثر من معنى ممنوع).</li>
+                            <li>❖ يمنع حرق أو تفجير الجثة أو نقلها، ويمنع إهانة اللاعب بعد قتله.</li>
+                            <li>❖ يمنع تغيير ملامح الوجه أو الشعر نهائياً بعد القيام بعملية إجرامية مباشرة.</li>
+                            <li>❖ عند الموت، يجب نسيان المتسببين بذلك (NLR) ويمنع العودة للسيناريو مرة أخرى.</li>
+                            <li>❖ يمنع الخروج من السيرفر أثناء سيناريو قائم إلا بعد مرور 10 دقائق من انتهائه <span class="warning-text">(باند نهائي)</span>.</li>
+                            <li>❖ يمنع الستريم سنايب (Stream Sniping) منعاً باتاً <span class="warning-text">(باند نهائي)</span>.</li>
+                            <li>❖ في حال حدوث "إعصار"، يجب العودة لتسليم نفسك أو إكمال السيناريو إذا كنت رهينة.</li>
+                            <li>❖ يجب تقدير قيمة مركبتك والقيادة بشكل سليم وتجنب صدم الآخرين.</li>
+                            <li>❖ الالتزام بالذوق العام في الملابس بشكل كامل.</li>
+                            <li>❖ يمنع قتل أي شخص لسبب تافه أو لأجل أمر شخصي.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fas fa-clipboard-list" style="color: #555;"></i>
+                        <span class="title">📋 اللوائح التنظيمية</span>
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="rules-category">
+                        <h4 style="color: #3b82f6; border-bottom: 1px solid #333; padding-bottom: 8px; margin-bottom: 15px; font-size: 1.1em;">🚗 ضوابط المركبات والقتال</h4>
+                        <ul style="list-style: none; padding-right: 0; margin: 0;">
+                            <li>❖ يجب تقدير قيمة مركبتك والقيادة بشكل سليم وتجنب صدم الآخرين.</li>
+                            <li>❖ يمنع القفز بالمركبة قفزات انتحارية أو القيادة بأسلوب غير واقعي.</li>
+                            <li>❖ في حال إزالة أربعة إطارات من المركبة، يمنع منعاً باتاً استكمال قيادتها.</li>
+                            <li>❖ يمنع حمل أي لاعب أثناء ركوب الدباب أو أي نوع من المركبات.</li>
+                            <li>❖ يجب أن يكون التهديد بشكل مباشر؛ لا يحق لك التهديد وأنت بداخل المركبة.</li>
+                            <li>❖ يمنع إطلاق النار في أي منطقة حكومية، ويمنع "التخريم" من خلف الجدران.</li>
+                            <li>❖ يمنع سرقة أغراض الشرطة أو المسعفين، ويمنع الإجرام قبل الإعصار بـ 15 دقيقة.</li>
+                            <li>❖ في حال تهديد المواطن وانصياعه للأوامر, لا يحق لك قتله نهائياً.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fas fa-shield-alt" style="color: #555;"></i>
+                        <span class="title">🛡️ المناطق الآمنة</span>
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i>
+                </button>
+                <div class="accordion-content">
+                    <div style="background: rgba(168, 85, 247, 0.1); padding: 15px; border-radius: 6px; border-right: 4px solid #a855f7; margin-bottom: 20px;">
+                        <p style="color: #d8b4fe; font-size: 0.95em; margin: 0; line-height: 1.6;">❖ يمنع القيام بأفعال خارقة أو غير منطقية لا يمكن تنفيذها في الحياة الواقعية داخل هذه المناطق.</p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 10px;">
+                        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                            <li>📍 مراكز الشرطة</li>
+                            <li>📍 المستشفيات</li>
+                            <li>📍 الشقق العامة</li>
+                            <li>📍 المطاعم والكافيهات</li>
+                            <li>📍 ورشات تصليح المركبات</li>
+                            <li>📍 مركز الوظائف</li>
+                            <li>📍 العقار</li>
+                            <li>📍 السجن</li>
+                        </ul>
+                        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+                            <li>📍 المحكمة</li>
+                            <li>📍 الريسايكل (تجميع الموارد)</li>
+                            <li>📍 حجز المركبات</li>
+                            <li>📍 معارض السيارات</li>
+                            <li>📍 تأجير السيارات</li>
+                            <li>📍 كازينو</li>
+                            <li>📍 ايكيا</li>
+                            <li>📍 مصنع الدجاج</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #333; font-size: 0.9em; color: #ffcc00; line-height: 1.6;">
+                        <p style="margin-bottom: 5px;">❖ يمنع الاحتماء والاستفزاز بالمناطق الآمنة.</p>
+                        <p style="margin: 0;">❖ يحق استكمال السيناريو في حال الاحتماء بمناطق آمنة (إلا مركز الشرطة).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fas fa-skull-crossbones" style="color: #555;"></i>
+                        <span class="title">🔫  قوانين العصابات</span>
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i>
+                </button>
+                <div class="accordion-content">
+                    <ul style="list-style: none; padding-right: 0; margin: 0; line-height: 1.9;">
+                        <li>❖ حد أفراد العصابة داخل السيرفر (20 عضو) وحد المجموعات/العائلات (10 أشخاص).</li>
+                        <li>❖ يمنع تحالف العصابات ضد الداخلية أو ضد مجموعة أخرى إلا في السرقات.</li>
+                        <li>❖ يمنع سرقة المواطن إلا بوجود عداوة مثبتة بـ (3 مواقف) وموثقة بمقاطع.</li>
+                        <li>❖ يمنع مقاومة السلاح الناري بسلاح أبيض، أو مقاومة السلاح الثقيل بسلاح خفيف.</li>
+                        <li>❖ يمنع تقليد ملابس أحد العصابات الأخرى.</li>
+                        <li>❖ يمنع افتعال فايت دون سبب، وقد تصل العقوبة إلى <span class="warning-text">الباند النهائي</span>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fas fa-handcuffs" style="color: #555;"></i>
+                        <span class="title">⛓️  القوانين السرقات</span>
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i>
+                </button>
+                <div class="accordion-content">
+                    <ul style="list-style: none; padding-right: 0; margin: 0; line-height: 1.9;">
+                        <li>❖ الحد الأعلى للرهائن هو (3) رهائن فقط لجميع السرقات ويمنع الزيادة.</li>
+                        <li>❖ مدة رهن الرهينة (20 دقيقة) إلا في حال بدأ السيناريو يلغى الوقت.</li>
+                        <li>❖ يمنع منعاً باتاً طلب أي مبلغ مادي على الرهينة؛ ويحق لك طلب واحد فقط لكل رهينة.</li>
+                        <li>❖ يمنع الاتفاق مع أي شخص ليصبح رهينة أو مشاركة الرهينة للخاطفين في النص.</li>
+                        <li>❖ يمنع اختطاف أو التعدي على أصحاب الوظائف الحكومية (عسكري، مسعف، محامي، ميكانيكي، سطحة).</li>
+                        <li>❖ يمنع خطف رهينة بغاية التوجه للسجن والتفاوض لإطلاق سراح سجين.</li>
+                        <li>❖ يمنع الاعتداء على مفاوض الشرطة أو مفاوض المجرمين في السيناريو.</li>
+                        <li>❖ يمنع إطلاق النار أو خطف العسكري في أي قضية مرورية.</li>
+                        <li>❖ يمنع منعاً باتاً تبادل إطلاق النار داخل "الهيومن لاب" و "المترو" تحت أي ظرف.</li>
+                        <li>❖ يجب التخطيط للسرقة ووضع خطة محكمة قبل البدء بها.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fas fa-ban" style="color: #555;"></i>
+                        <span class="title">🚫  التحذيرات  والباندات
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i>
+                </button>
+                <div class="accordion-content">
+                    <div style="background: rgba(239, 68, 68, 0.05); padding: 20px; border-radius: 8px; border-right: 4px solid #ef4444; border-left: 1px solid #333; border-top: 1px solid #333; border-bottom: 1px solid #333;">
+                        <p style="margin-bottom: 20px; font-weight: bold; color: #f87171; font-size: 1.05em;">⚠️ يتم تطبيق العقوبات بناءً على تكرار المخالفات ونظام النقاط التراكمي:</p>
+                        <table style="width: 100%; border-collapse: collapse; color: #fff; text-align: right; font-size: 0.95em;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid #444;">
+                                    <th style="padding: 12px;">المستوى</th>
+                                    <th style="padding: 12px;">العقوبة (مدة الباند)</th>
+                                    <th style="padding: 12px;">النقاط</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <td style="padding: 12px;">التحذير الأول (Warn)</td>
+                                    <td style="padding: 12px;">باند مؤقت (6 - 12 ساعة)</td>
+                                    <td style="padding: 12px;">-</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <td style="padding: 12px;">التحذير الرسمي 1</td>
+                                    <td style="padding: 12px;">باند لمدة يوم كامل (1 Day)</td>
+                                    <td style="padding: 12px;">4 نقاط</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <td style="padding: 12px;">التحذير الرسمي 2</td>
+                                    <td style="padding: 12px;">باند لمدة 3 أيام (3 Days)</td>
+                                    <td style="padding: 12px;">10 نقاط</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <td style="padding: 12px;">التحذير الرسمي 3</td>
+                                    <td style="padding: 12px;">باند لمدة 7 أيام + إعادة تفعيل</td>
+                                    <td style="padding: 12px;">15 نقطة</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <td style="padding: 12px; color: #ef4444; font-weight: bold;">الباند النهائي</td>
+                                    <td style="padding: 12px; color: #ef4444;">باند نهائي (أحقية طلب فرصة كل شهر)</td>
+                                    <td style="padding: 12px;">30 نقطة</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px; color: #7f1d1d; font-weight: bold;">Banned Perm</td>
+                                    <td style="padding: 12px; color: #7f1d1d;">باند نهائي قطعي (لا يشمله العفو)</td>
+                                    <td style="padding: 12px;">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top: 15px; font-size: 0.85em; color: #9ca3af; line-height: 1.7; padding: 0 5px;">
+                        <p>❖ ملاحظة: تراكم النقاط يؤدي تلقائياً لتصعيد العقوبة للمستوى التالي.</p>
+                        <p>❖ يحق للإدارة تخفيف أو تشديد العقوبة بناءً على جسامة الفعل أو السجل الانضباطي للاعب.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fab fa-discord" style="color: #555;"></i>
+                        <span class="title">💬 قوانين الديسكورد</span>
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="rules-category">
+                        <h4 style="color: #5865F2; border-bottom: 1px solid #333; padding-bottom: 8px; margin-bottom: 15px; font-size: 1.1em;">🎮 ضوابط التواصل والسلوك</h4>
+                        <ul style="list-style: none; padding-right: 0; margin: 0; line-height: 1.8;">
+                            <li style="margin-bottom: 12px;"><span style="color: #5865F2; font-weight: bold;">[1]</span> احترام الجميع وعدم السب أو إهانة أي شخص مهما كانت الظروف، ولو بطريقة غير مباشرة.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #5865F2; font-weight: bold;">[2]</span> يمنع منعاً باتاً وضع الروابط الخارجية أو روابط تحتوي على دعوات لسيرفرات أخرى.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #5865F2; font-weight: bold;">[3]</span> عدم التدخل في شؤون الآخرين أو شخصنة الحوارات والنقاشات.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #5865F2; font-weight: bold;">[4]</span> يمنع الخوض في الأمور الدينية أو السياسية أو التطرق لها بأي شكل من الأشكال.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #5865F2; font-weight: bold;">[5]</span> تعدد الحسابات غير مسموح؛ امتلاك أكثر من حساب في السيرفر يعرضك لـ <span class="warning-text">باند نهائي</span>.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #5865F2; font-weight: bold;">[6]</span> يمنع انتحال الشخصيات الإدارية، ومن يخالف ذلك سيتعرض للمنفى (باند).</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #5865F2; font-weight: bold;">[7]</span> يمنع السخرية والاستهزاء بالآخرين؛ العقوبة تبدأ من الميوت وتصل إلى التحذير الرسمي.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #5865F2; font-weight: bold;">[8]</span> يمنع الاستفسار في الشات العام؛ توجه لقسم "الدعم الفني" (المخالفة تعرضك للميوت).</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 20px; background: rgba(88, 101, 242, 0.1); padding: 12px; border-radius: 6px; border: 1px dashed #5865F2;">
+                        <p style="color: #8fb2ff; font-size: 0.85em; text-align: center; margin: 0; line-height: 1.6;">📍 "قوانين الديسكورد مكملة لقوانين السيرفر، وعدم معرفتك بها لا يعفيك من العقوبة."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fas fa-utensils" style="color: #555;"></i>
+                        <span class="title">🍔 قوانين المطاعم </span>
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="rules-category">
+                        <h4 style="color: #f97316; border-bottom: 1px solid #333; padding-bottom: 8px; margin-bottom: 15px; font-size: 1.1em;">🍽️ ضوابط التعامل مع المطاعم</h4>
+                        <ul style="list-style: none; padding-right: 0; margin: 0; line-height: 1.8;">
+                            <li style="margin-bottom: 12px;"><span style="color: #f97316; font-weight: bold;">[1]</span> واجب على جميع المواطنين احترام المطاعم بشكل كامل وتقدير الموظفين وعدم الإساءة لهم.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #f97316; font-weight: bold;">[2]</span> يجب التقيد بأسعار الوجبات المعلنة؛ يمنع الإصرار أو المفاوضة أو إزعاج الموظفين بخصوص السعر.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #f97316; font-weight: bold;">[3]</span> يمنع منعاً باتاً ارتداء ملابس موظفي المطاعم أو انتحال صفتهم للتحايل.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #f97316; font-weight: bold;">[4]</span> يمنع الوقوف الخاطئ في مواقف المطاعم؛ للموظف الحق في إبلاغ الشرطة ورفض البيع للمخالف.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #f97316; font-weight: bold;">[5]</span> يجب الوقوف بشكل منظم (طابور) لحصولك على الطعام واحترام النظام العام.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #f97316; font-weight: bold;">[6]</span> أسعار الوجبات قابلة للتغيير المستمر؛ يجب عليك الاطلاع بشكل دوري على القائمة.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #f97316; font-weight: bold;">[7]</span> البيع يتم حصراً داخل المطعم؛ لا يحق للمواطن طلب الوجبات خارج نطاق المطعم الرسمي.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #f97316; font-weight: bold;">[8]</span> يمنع منعاً باتاً سرقة موظفي المطاعم أو الاستيلاء على وجباتهم.</li>
+                            <li style="margin-bottom: 12px;"><span style="color: #f97316; font-weight: bold;">[9]</span> يمنع لغير الموظفين الرسميين التجارة بوجبات المطاعم أو إعادة بيعها وشرائها.</li>
+                            <li style="margin-bottom: 12px;"><span class="warning-text">[10]</span> يمنع منعاً باتاً خطف موظفي المطاعم أثناء عملهم الرسمي (بما في ذلك موظفي عربات الطعام).</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 20px; background: rgba(249, 115, 22, 0.1); padding: 12px; border-radius: 6px; border: 1px dashed #f97316;">
+                        <p style="color: #fdba74; font-size: 0.85em; text-align: center; margin: 0; line-height: 1.6;">📍 "المطاعم مناطق خدمية، الاحترام المتبادل يضمن استمرار الخدمة للجميع."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-header-main">
+                        <i class="fas fa-coins" style="color: #555;"></i>
+                        <span class="title">💰 قوانين التعويض (Refund Rules)</span>
+                    </div>
+                    <i class="fas fa-plus icon-plus"></i>
+                </button>
+                <div class="accordion-content">
+                    <div style="background: rgba(234, 179, 8, 0.1); padding: 18px; border-radius: 8px; border-right: 4px solid #eab308; margin-bottom: 25px;">
+                        <p style="color: #fde047; font-weight: bold; margin-bottom: 8px; font-size: 1.05em;">⚠️ ملاحظة هامة لحفظ حقك:</p>
+                        <p style="color: #fff; font-size: 0.95em; margin: 0; line-height: 1.7;">يجب وجود تصوير كامل (فيديو) على مدار تواجدك داخل السيرفر لحفظ حقك في التعويض، ولن يتم قبول أي طلب بدون دليل مرئي واضح.</p>
+                    </div>
+                    <div class="rules-category">
+                        <h4 style="color: #eab308; border-bottom: 1px solid #333; padding-bottom: 8px; margin-bottom: 15px; font-size: 1.1em;">🚫 حالات لا يتم التعويض بها:</h4>
+                        <ul style="list-style: none; padding-right: 0; margin: 0; line-height: 1.8;">
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ في حال طلب تعويض عن "تلويت" دون رفع شكوى مسبقة على الشخص المتسبب.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ أي شيء له قيمة عشوائية وليست ثابتة داخل السيرفر.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ تغيير حسابك (Rockstar / Steam) دون مراجعة الإدارة مسبقاً.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ فتح أي شنطة من قبل شخصين في الوقت ذاته.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ إرسال مقطع مقصوص، معدل، غير واضح، أو بدون صوت.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ تسليم غرض لشخص حقيبته ممتلئة ولا تتسع للحجم (يجب التأكد قبل التسليم).</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ وضع أي "أيتم" في حاوية القمامة واختفاؤه لأي ظرف كان.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ عدم وجود مقطع فيديو يغطي مدة (20 دقيقة) من المشكلة.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ مرور أكثر من (48 ساعة) على وقت وقوع المشكلة.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ خسارة "أيتم" أو مركبة نتيجة خطأ شخصي منك.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ كنسلة استخدام "الأيتم" بعد البدء باستخدامه.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ وضع "أيتم" فوق آخر واختفاؤه، أو تحويل مبلغ لشخص غير متصل.</li>
+                            <li style="margin-bottom: 14px; border-bottom: 1px solid #252525; padding-bottom: 10px;">❖ فتح الحقيبة أثناء صناعة (Crafting) "أيتم" وقبل وصوله للحقيبة.</li>
+                            <li style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">❖ عدم وجود تصوير أثناء تعديل المركبة في حال اختفاء التعديلات.</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 25px; border: 1px solid #ef4444; padding: 15px; border-radius: 6px; background: rgba(239, 68, 68, 0.02);">
+                        <p style="color: #ef4444; font-size: 1em; margin-bottom: 10px; font-weight: bold;">📢 سياسة فتح التذاكر (Tickets):</p>
+                        <ul style="font-size: 0.9em; color: #d1d5db; padding-right: 20px; line-height: 1.7; margin: 0;">
+                            <li>سيتم إغلاق التكت فوراً في حال عدم ذكر التفاصيل أو إرفاق الدليل.</li>
+                            <li>لن يتم مراجعة "اللوق" (Logs) في حال عدم امتلاكك لدليل قاطع.</li>
+                            <li>في حال إهمال التكت من قبلك سيتم إغلاقه تلقائياً.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div> </main>
+
+    <footer style="text-align: center; padding: 40px 20px; color: #555; font-size: 0.85em; border-top: 1px solid #1a1a1a; margin-top: 50px;">
+        جميع الحقوق محفوظة لسيرفر كراون ستي &copy; 2024
+    </footer>
+
+    <script>
+        // تفعيل الأكورديون (فتح وإغلاق الأقسام)
+        document.querySelectorAll('.accordion-header').forEach(button => {
+            button.addEventListener('click', () => {
+                const accordionItem = button.parentElement;
+                
+                // إغلاق الأقسام الأخرى عند فتح قسم جديد (اختياري، لجعله أكثر تنظيماً)
+                document.querySelectorAll('.accordion-item').forEach(item => {
+                   if(item !== accordionItem && item.classList.contains('active')) {
+                       item.classList.remove('active');
+                   }
+                });
+
+                // تغيير حالة القسم الحالي (فتح أو إغلاق)
+                accordionItem.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
